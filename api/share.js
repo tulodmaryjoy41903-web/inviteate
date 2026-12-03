@@ -50,6 +50,8 @@ const image =
     content.shareImage || "";
 
         const siteUrl = `https://${req.headers.host}/?invite=${encodeURIComponent(slug)}`;
+        
+        const redirectUrl = JSON.stringify(siteUrl).replace(/</g, "\\u003c");
 
         const escapeHTML = (value) =>
             String(value).replace(/[&<>"']/g, char => ({
@@ -74,12 +76,16 @@ const image =
                 ${image ? `<meta property="og:image" content="${escapeHTML(image)}">` : ""}
                 <meta name="twitter:card" content="summary_large_image">
                 <title>${escapeHTML(title)}</title>
-                <meta http-equiv="refresh" content="0;url=${escapeHTML(siteUrl)}">
+
             </head>
-            <body>
-                <p>Opening invitation...</p>
-                <a href="${escapeHTML(siteUrl)}">Open invitation</a>
-            </body>
+<body>
+    <p>Opening invitation...</p>
+    <a href="${escapeHTML(siteUrl)}">Open invitation</a>
+
+    <script>
+        window.location.replace(${redirectUrl});
+    </script>
+</body>
             </html>
         `);
 
@@ -87,4 +93,4 @@ const image =
         console.error("Share preview error:", error);
         return res.status(500).send("Unable to load invitation preview.");
     }
-                                                            }
+}
