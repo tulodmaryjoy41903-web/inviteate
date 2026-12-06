@@ -2178,9 +2178,19 @@ if (savedDeadline) {
         form.reset();
 
     } catch (error) {
-        console.error("RSVP submission error:", error);
+    console.error("RSVP submission error:", error);
+
+    if (
+        error.code === "23505" &&
+        error.message.includes("DUPLICATE_RSVP")
+    ) {
+        alert(
+            "It looks like you've already submitted your RSVP. Please contact the couple if you need to make changes."
+        );
+    } else {
         alert("Unable to send your RSVP. Please try again.");
-    } finally {
+    }
+} finally {
         submitButton.disabled = false;
         submitButton.textContent = "Send My Response ♡";
     }
