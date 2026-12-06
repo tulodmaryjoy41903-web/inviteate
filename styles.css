@@ -9576,3 +9576,59 @@ body.guest-invitation-mode #backToBuilderBtn {
         font-size: 12px;
     }
 }
+
+
+/* RSVP SEARCH AND FILTER */
+
+.rsvp-filter-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+    width: 100%;
+}
+
+#rsvpSearchInput,
+#rsvpStatusFilter {
+    padding: 12px 14px;
+    background: #fffaf5;
+    color: #76533f;
+    border: 1px solid #eadfd4;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    min-width: 0;
+}
+
+#rsvpSearchInput {
+    flex: 1;
+    width: 100%;
+}
+
+#rsvpStatusFilter {
+    width: 180px;
+    cursor: pointer;
+}
+
+#rsvpSearchInput::placeholder {
+    color: #b09b89;
+}
+
+#rsvpSearchInput:focus,
+#rsvpStatusFilter:focus {
+    border-color: #a98265;
+    box-shadow: 0 0 0 3px rgba(139, 101, 77, 0.10);
+}
+
+@media (max-width: 480px) {
+    .rsvp-filter-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #rsvpSearchInput,
+    #rsvpStatusFilter {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
