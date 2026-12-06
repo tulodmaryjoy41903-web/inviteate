@@ -776,6 +776,13 @@
 
 </div>
 
+      <p class="rsvp-download-note">
+    <strong>Important:</strong> It is recommended to download the
+    guest list after the RSVP deadline to ensure that all submitted
+    responses are included. You can download the guest list anytime
+    to get the latest available RSVP records.
+</p>      
+
         </div>
 
         
@@ -2745,9 +2752,15 @@ spellcheck="false">
 
             <form id="guestRsvpForm">
 
-                <label for="guestName">Your Name</label>
-                <input type="text" id="guestName" required
-                    placeholder="Enter your full name">
+                <label for="guestName">Full Name (First and Last Name)</label>
+<input
+    type="text"
+    id="guestName"
+    required
+    maxlength="100"
+    placeholder="Enter your full name"
+    autocomplete="name"
+>
 
                 <label for="guestAttendance">Will you attend?</label>
                 <select id="guestAttendance" required>
