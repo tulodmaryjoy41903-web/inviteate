@@ -9524,3 +9524,55 @@ body.guest-invitation-mode #backToBuilderBtn {
         padding: 9px;
     }
 }
+
+
+/* RSVP PAGINATION */
+
+.rsvp-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 18px 0 4px;
+    margin-top: 8px;
+    border-top: 1px solid #eadfd4;
+}
+
+.rsvp-pagination button {
+    padding: 9px 15px;
+    background: #8b654d;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.rsvp-pagination button:hover:not(:disabled) {
+    background: #76533f;
+}
+
+.rsvp-pagination button:disabled {
+    background: #e8ded5;
+    color: #a08d7d;
+    cursor: not-allowed;
+}
+
+.rsvp-pagination span {
+    color: #8b7563;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+@media (max-width: 480px) {
+    .rsvp-pagination {
+        gap: 9px;
+    }
+
+    .rsvp-pagination button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}
