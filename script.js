@@ -5840,6 +5840,7 @@ loadPublishedGuestInvitation();
                 }, 0);
 
             
+
 list.innerHTML = "";
 
 if (responses.length === 0) {
@@ -5848,25 +5849,58 @@ if (responses.length === 0) {
     return;
 }
 
-// PAGINATION
+// SEARCH AND FILTER
+const searchInput = document.getElementById("rsvpSearchInput");
+const statusFilter = document.getElementById("rsvpStatusFilter");
+
 const itemsPerPage = 10;
 let currentPage = 1;
+let searchTerm = "";
+let selectedStatus = "all";
 
 const pagination = document.createElement("div");
 pagination.className = "rsvp-pagination";
+
+function getFilteredResponses() {
+    return responses.filter(function(item) {
+
+        const name = (item.guest_name || "").toLowerCase();
+
+        const matchesSearch = name.includes(searchTerm);
+
+        const matchesStatus =
+            selectedStatus === "all" ||
+            (selectedStatus === "attending" && item.attending === true) ||
+            (selectedStatus === "declined" && item.attending === false);
+
+        return matchesSearch && matchesStatus;
+    });
+}
 
 function renderRsvpPage() {
 
     list.innerHTML = "";
 
-    const totalPages = Math.ceil(responses.length / itemsPerPage);
+    const filteredResponses = getFilteredResponses();
+    const totalPages = Math.ceil(filteredResponses.length / itemsPerPage);
+
+    if (totalPages === 0) {
+        list.textContent = "No matching guest responses found.";
+        return;
+    }
+
+    if (currentPage > totalPages) {
+        currentPage = totalPages;
+    }
+
     const startIndex = (currentPage - 1) * itemsPerPage;
-    const pageResponses = responses.slice(
+
+    const pageResponses = filteredResponses.slice(
         startIndex,
         startIndex + itemsPerPage
     );
 
-    pageResponses.forEach(function (item) {
+    pageResponses.forEach(function(item) {
 
         const card = document.createElement("div");
         card.className = "rsvp-response-card";
@@ -5903,7 +5937,7 @@ function renderRsvpPage() {
         list.appendChild(card);
     });
 
-    // PAGINATION CONTROLS
+    // PAGINATION
     pagination.innerHTML = "";
 
     const previousButton = document.createElement("button");
@@ -5911,7 +5945,7 @@ function renderRsvpPage() {
     previousButton.textContent = "← Previous";
     previousButton.disabled = currentPage === 1;
 
-    previousButton.addEventListener("click", function () {
+    previousButton.addEventListener("click", function() {
         if (currentPage > 1) {
             currentPage--;
             renderRsvpPage();
@@ -5927,7 +5961,7 @@ function renderRsvpPage() {
     nextButton.textContent = "Next →";
     nextButton.disabled = currentPage === totalPages;
 
-    nextButton.addEventListener("click", function () {
+    nextButton.addEventListener("click", function() {
         if (currentPage < totalPages) {
             currentPage++;
             renderRsvpPage();
@@ -5941,7 +5975,26 @@ function renderRsvpPage() {
     list.appendChild(pagination);
 }
 
+// SEARCH EVENT
+if (searchInput) {
+    searchInput.oninput = function() {
+        searchTerm = this.value.trim().toLowerCase();
+        currentPage = 1;
+        renderRsvpPage();
+    };
+}
+
+// STATUS FILTER EVENT
+if (statusFilter) {
+    statusFilter.onchange = function() {
+        selectedStatus = this.value;
+        currentPage = 1;
+        renderRsvpPage();
+    };
+}
+
 renderRsvpPage();
+
 
 
             status.textContent = "Your RSVP list is up to date.";
