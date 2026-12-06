@@ -763,14 +763,42 @@
                 <p>View your guests' RSVP status.</p>
             </div>
 
-            <button type="button" id="refreshRsvpBtn">
-                ↻ Refresh
-            </button>
+            
+<div class="rsvp-header-actions">
+
+    <button type="button" id="downloadRsvpBtn">
+        ↓ Download Guest List
+    </button>
+
+    <button type="button" id="refreshRsvpBtn">
+        ↻ Refresh
+    </button>
+
+</div>
+
         </div>
 
-        <div id="rsvpResponseList">
-            <p>No responses to display yet.</p>
-        </div>
+        
+<div class="rsvp-filter-controls">
+
+    <input
+        type="search"
+        id="rsvpSearchInput"
+        placeholder="Search guest name..."
+    >
+
+    <select id="rsvpStatusFilter">
+        <option value="all">All Responses</option>
+        <option value="attending">Attending</option>
+        <option value="declined">Declined</option>
+    </select>
+
+</div>
+
+<div id="rsvpResponseList">
+    <p>No responses to display yet.</p>
+</div>
+
 
     </div>
 
