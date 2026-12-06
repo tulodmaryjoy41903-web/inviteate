@@ -5822,6 +5822,74 @@ loadPublishedGuestInvitation();
 
             const responses = data || [];
 
+            
+// DOWNLOAD ALL RSVP RESPONSES AS CSV
+const downloadButton = document.getElementById("downloadRsvpBtn");
+
+if (downloadButton) {
+    downloadButton.onclick = function() {
+
+        if (responses.length === 0) {
+            alert("There are no guest responses to download yet.");
+            return;
+        }
+
+        const headers = [
+            "Guest Name",
+            "RSVP Status",
+            "Date Submitted"
+        ];
+
+        const rows = responses.map(function(item) {
+
+            const name = item.guest_name || "Guest";
+
+            const attendance = item.attending
+                ? "Attending"
+                : "Declined";
+
+            const date = item.created_at
+                ? new Date(item.created_at).toLocaleDateString("en-PH", {
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric"
+                })
+                : "";
+
+            return [name, attendance, date];
+        });
+
+        function escapeCSV(value) {
+            return '"' + String(value).replace(/"/g, '""') + '"';
+        }
+
+        const csvContent = [
+            headers,
+            ...rows
+        ].map(function(row) {
+            return row.map(escapeCSV).join(",");
+        }).join("\r\n");
+
+        const blob = new Blob(
+            ["\uFEFF" + csvContent],
+            { type: "text/csv;charset=utf-8;" }
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Inviteate-Guest-List.csv";
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        URL.revokeObjectURL(url);
+    };
+}
+
+
             const attending = responses.filter(item => item.attending === true);
             const declined = responses.filter(item => item.attending === false);
 
