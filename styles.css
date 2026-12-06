@@ -9666,4 +9666,20 @@ body.guest-invitation-mode #backToBuilderBtn {
         flex: 1;
     }
 }
+/* RSVP DOWNLOAD INSTRUCTIONS */
+.rsvp-download-note {
+    margin: 12px 0 18px;
+    padding: 13px 16px;
+    background: #fffaf5;
+    border: 1px solid #eadfd4;
+    border-left: 3px solid #a17b61;
+    border-radius: 8px;
+    color: #76533f;
+    font-size: 13px;
+    line-height: 1.7;
+}
 
+.rsvp-download-note strong {
+    color: #654631;
+    font-weight: 600;
+}
