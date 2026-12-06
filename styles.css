@@ -9632,3 +9632,38 @@ body.guest-invitation-mode #backToBuilderBtn {
         box-sizing: border-box;
     }
 }
+
+
+/* RSVP HEADER ACTIONS */
+
+.rsvp-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#downloadRsvpBtn {
+    padding: 10px 14px;
+    background: #fffaf5;
+    color: #8b654d;
+    border: 1px solid #c9aa8d;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#downloadRsvpBtn:hover {
+    background: #f5eee7;
+}
+
+@media (max-width: 480px) {
+    .rsvp-header-actions {
+        width: 100%;
+    }
+
+    .rsvp-header-actions button {
+        flex: 1;
+    }
+}
+
