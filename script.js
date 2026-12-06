@@ -5839,57 +5839,110 @@ loadPublishedGuestInvitation();
                     return total + Number(item.guest_count || 0);
                 }, 0);
 
-            list.innerHTML = "";
+            
+list.innerHTML = "";
 
-            if (responses.length === 0) {
-                list.textContent = "No guest responses yet. Your responses will appear here.";
-                status.textContent = "Your RSVP list is up to date.";
-                return;
-            }
+if (responses.length === 0) {
+    list.textContent = "No guest responses yet. Your responses will appear here.";
+    status.textContent = "Your RSVP list is up to date.";
+    return;
+}
 
-            responses.forEach(function (item) {
+// PAGINATION
+const itemsPerPage = 10;
+let currentPage = 1;
 
-                const card = document.createElement("div");
-                card.className = "rsvp-response-card";
+const pagination = document.createElement("div");
+pagination.className = "rsvp-pagination";
 
-                const name = document.createElement("h4");
-                name.textContent = item.guest_name || "Guest";
+function renderRsvpPage() {
 
-                const attendance = document.createElement("p");
-                attendance.textContent = item.attending
-                    ? "♡ Joyfully accepts"
-                    : "Regretfully declines";
+    list.innerHTML = "";
 
-                const count = document.createElement("p");
+    const totalPages = Math.ceil(responses.length / itemsPerPage);
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const pageResponses = responses.slice(
+        startIndex,
+        startIndex + itemsPerPage
+    );
 
-count.textContent = item.attending ?
-    "Total attending (Including You): " + item.guest_count :
-    "Total attending: 0";
+    pageResponses.forEach(function (item) {
 
-                card.appendChild(name);
-                card.appendChild(attendance);
-                card.appendChild(count);
+        const card = document.createElement("div");
+        card.className = "rsvp-response-card";
 
-                if (item.message) {
-                    const message = document.createElement("p");
-                    message.textContent = "Message: " + item.message;
-                    card.appendChild(message);
-                }
+        const name = document.createElement("h4");
+        name.textContent = item.guest_name || "Guest";
 
-                if (item.created_at) {
-                    const date = document.createElement("small");
-                    date.textContent = new Date(item.created_at)
-                        .toLocaleDateString("en-PH", {
-                            month: "long",
-                            day: "numeric",
-                            year: "numeric"
-                        });
+        const attendance = document.createElement("p");
+        attendance.textContent = item.attending
+            ? "♡ Joyfully accepts"
+            : "Regretfully declines";
 
-                    card.appendChild(date);
-                }
+        card.appendChild(name);
+        card.appendChild(attendance);
 
-                list.appendChild(card);
-            });
+        if (item.message) {
+            const message = document.createElement("p");
+            message.textContent = "Message: " + item.message;
+            card.appendChild(message);
+        }
+
+        if (item.created_at) {
+            const date = document.createElement("small");
+            date.textContent = new Date(item.created_at)
+                .toLocaleDateString("en-PH", {
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric"
+                });
+
+            card.appendChild(date);
+        }
+
+        list.appendChild(card);
+    });
+
+    // PAGINATION CONTROLS
+    pagination.innerHTML = "";
+
+    const previousButton = document.createElement("button");
+    previousButton.type = "button";
+    previousButton.textContent = "← Previous";
+    previousButton.disabled = currentPage === 1;
+
+    previousButton.addEventListener("click", function () {
+        if (currentPage > 1) {
+            currentPage--;
+            renderRsvpPage();
+        }
+    });
+
+    const pageInfo = document.createElement("span");
+    pageInfo.textContent =
+        "Page " + currentPage + " of " + totalPages;
+
+    const nextButton = document.createElement("button");
+    nextButton.type = "button";
+    nextButton.textContent = "Next →";
+    nextButton.disabled = currentPage === totalPages;
+
+    nextButton.addEventListener("click", function () {
+        if (currentPage < totalPages) {
+            currentPage++;
+            renderRsvpPage();
+        }
+    });
+
+    pagination.appendChild(previousButton);
+    pagination.appendChild(pageInfo);
+    pagination.appendChild(nextButton);
+
+    list.appendChild(pagination);
+}
+
+renderRsvpPage();
+
 
             status.textContent = "Your RSVP list is up to date.";
 
