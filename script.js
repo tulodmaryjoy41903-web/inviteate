@@ -2142,18 +2142,29 @@ if (savedDeadline) {
         return;
     }
 
-    const guestName = form.querySelector("#guestName").value.trim();
+    const guestName = form.querySelector("#guestName")
+    .value
+    .trim()
+    .replace(/\s+/g, " ");
     const attendance = form.querySelector("#guestAttendance").value;
     const guestCount = Number(form.querySelector("#guestCount").value);
 
-    if (
-    !guestName ||
+    const nameParts = guestName.split(" ");
+
+const validName =
+    nameParts.length >= 2 &&
+    nameParts.every(part =>
+        /^[\p{L}\p{M}]+(?:[.'’-][\p{L}\p{M}]+)*$/u.test(part)
+    );
+
+if (
+    !validName ||
     !attendance ||
     !Number.isInteger(guestCount) ||
     guestCount < 1 ||
     guestCount > 10
 ) {
-    alert("Please complete the RSVP form correctly.");
+    alert("Please enter a valid full name using your first and last name, and make sure all required fields are completed.");
     return;
 }
 
